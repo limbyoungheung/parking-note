@@ -1,0 +1,167 @@
+{
+  "ok": true,
+  "checks": [
+    {
+      "name": "홈 제목",
+      "ok": true,
+      "detail": "파킹노트 — 전국 공영주차장·주차요금 한눈에 | 전국 18,573곳 주차장 요금·운영시간"
+    },
+    {
+      "name": "홈 데스크톱 가로 넘침 없음",
+      "ok": true,
+      "detail": "1280/1280"
+    },
+    {
+      "name": "홈 모바일(390) 가로 넘침 없음",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "홈 검색 결과(강서구 화곡)",
+      "ok": true,
+      "detail": "22건 · 검색 결과 22곳"
+    },
+    {
+      "name": "홈 검색 결과 없음 안내",
+      "ok": true,
+      "detail": "검색 결과가 없습니다. 주차장 이름이나 지역명(예: 강서구, 해운대)으로 검색해 보세요."
+    },
+    {
+      "name": "홈 검색 결과 링크 형식",
+      "ok": true,
+      "detail": "./parking/122-2-000007.html"
+    },
+    {
+      "name": "시군구 목록 로드(대구 북구)",
+      "ok": true,
+      "detail": "283행"
+    },
+    {
+      "name": "시군구 필터: 무료",
+      "ok": true,
+      "detail": "무료 176/283"
+    },
+    {
+      "name": "시군구 필터: 노외",
+      "ok": true,
+      "detail": "노외 98/283"
+    },
+    {
+      "name": "시군구 필터: 24시간",
+      "ok": true,
+      "detail": "24시간 200/283"
+    },
+    {
+      "name": "시군구 필터: 검색어 '신천'",
+      "ok": true,
+      "detail": "8행 · 표시 8곳 / 전체 283곳"
+    },
+    {
+      "name": "시군구 페이지 모바일(390) 가로 넘침 없음",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "상세 h1",
+      "ok": true,
+      "detail": "강남치매안심센터 주차장"
+    },
+    {
+      "name": "상세 지도 외부 링크(카카오/네이버)",
+      "ok": true,
+      "detail": "3개"
+    },
+    {
+      "name": "주차요금 계산기(60분 → 4,800원)",
+      "ok": true,
+      "detail": "4,800원"
+    },
+    {
+      "name": "주차요금 계산기(5분 → 400원)",
+      "ok": true,
+      "detail": "400원"
+    },
+    {
+      "name": "상세 활성 애드센스 요소 0",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "name": "상세 페이지 모바일(360) 가로 넘침 없음",
+      "ok": true,
+      "detail": "360/360"
+    },
+    {
+      "name": "무료 주차장 상세 로드",
+      "ok": true,
+      "detail": "공영 노외 무료 24시간 개방 주차면수 18면"
+    },
+    {
+      "name": "무료 상세 모바일 가로 넘침 없음",
+      "ok": true,
+      "detail": "390/390"
+    },
+    {
+      "name": "region/index.html 로드·모바일 넘침 없음",
+      "ok": true,
+      "detail": "h1='전국 지역별 주차장 찾기' · 390/390"
+    },
+    {
+      "name": "region/seoul/index.html 로드·모바일 넘침 없음",
+      "ok": true,
+      "detail": "h1='서울특별시 공영주차장 목록 — 시군구별 주차요금·운영시' · 390/390"
+    },
+    {
+      "name": "free/index.html 로드·모바일 넘침 없음",
+      "ok": true,
+      "detail": "h1='무료 주차장 모아보기 — 전국 12,969곳' · 390/390"
+    },
+    {
+      "name": "about.html 로드·모바일 넘침 없음",
+      "ok": true,
+      "detail": "h1='파킹노트 소개' · 390/390"
+    },
+    {
+      "name": "terms.html 로드·모바일 넘침 없음",
+      "ok": true,
+      "detail": "h1='이용약관' · 390/390"
+    },
+    {
+      "name": "privacy.html 로드·모바일 넘침 없음",
+      "ok": true,
+      "detail": "h1='개인정보처리방침' · 390/390"
+    },
+    {
+      "name": "404.html 로드·모바일 넘침 없음",
+      "ok": true,
+      "detail": "h1='페이지를 찾을 수 없습니다 (404)' · 390/390"
+    },
+    {
+      "name": "헤더 검색 → 홈 검색 이동",
+      "ok": true,
+      "detail": "http://127.0.0.1:34859/index.html?q=역삼 · 결과 5건"
+    },
+    {
+      "name": "시군구 페이지 태블릿(768) 가로 넘침 없음",
+      "ok": true,
+      "detail": "768/768"
+    },
+    {
+      "name": "콘솔 오류 0건",
+      "ok": true,
+      "detail": "[]"
+    }
+  ],
+  "console_errors": [],
+  "screenshots": [
+    "verify/screenshots/01_home_desktop_1280.png",
+    "verify/screenshots/02_home_mobile_390.png",
+    "verify/screenshots/03_home_search_mobile_390.png",
+    "verify/screenshots/04_sgg_bukgu_desktop_1280.png",
+    "verify/screenshots/05_sgg_bukgu_mobile_390.png",
+    "verify/screenshots/06_detail_desktop_1280.png",
+    "verify/screenshots/07_detail_mobile_360.png",
+    "verify/screenshots/08_region_seoul_index_mobile_390.png",
+    "verify/screenshots/08_free_index_mobile_390.png"
+  ]
+}

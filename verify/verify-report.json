@@ -1,0 +1,119 @@
+{
+  "ok": true,
+  "generated_at": "2026-12-27T23:06:47+09:00",
+  "dist": "/workspace/work/biz-automation/14-public-data-web/dist",
+  "site_url": "https://limbyoungheung.github.io/parking-note/",
+  "data": {
+    "total": 18573,
+    "regions": 231,
+    "sido": 16,
+    "ref_date_max": "2026-11-20",
+    "fetched_at": "2026-12-27T22:57:00+09:00"
+  },
+  "stats": {
+    "files": 18834,
+    "html": 18827,
+    "detail_pages": 18573,
+    "sgg_pages": 231,
+    "sido_pages": 16,
+    "fixed_pages": 7,
+    "total_bytes": 239708387,
+    "internal_links_checked": 435899,
+    "unique_internal_links": 43629,
+    "external_links": 144574,
+    "broken_links": 0,
+    "sensitive_hits": 0,
+    "detail_linked_from_sgg_pages": 18573,
+    "duplicate_titles": 0,
+    "noindex_pages": [
+      "404.html"
+    ]
+  },
+  "checks": [
+    {
+      "id": "V1",
+      "name": "파일 인벤토리(HTML 개수 · 필수 파일)",
+      "ok": true,
+      "detail": "HTML 18,827 / 기대 18,827 (상세 18,573/18,573, 시군구 231/231, 시도 16/16, 고정 7/7) · 필수 자산 누락 0 · 전체 파일 18,834개 228.6 MB"
+    },
+    {
+      "id": "V2",
+      "name": "모든 HTML 필수 메타(title·description·canonical·viewport·lang·h1 1개)",
+      "ok": true,
+      "detail": "title 누락 0 · description 누락 0 · canonical 누락 0 · viewport 누락 0 · h1≠1 0 · lang≠ko 0"
+    },
+    {
+      "id": "V3",
+      "name": "깨진 내부 링크 0건 · 외부 링크 스킴 정상",
+      "ok": true,
+      "detail": "내부 링크 435,899개(고유 43,629) 검사 · 깨짐 0건 · 이상 스킴 0건 · 외부 링크 144,574개"
+    },
+    {
+      "id": "V4",
+      "name": "canonical URL = site-url + 페이지 경로",
+      "ok": true,
+      "detail": "불일치 0건 (기준 https://limbyoungheung.github.io/parking-note/)"
+    },
+    {
+      "id": "V5",
+      "name": "JSON-LD 유효 · 상세 ParkingFacility · BreadcrumbList",
+      "ok": true,
+      "detail": "파싱 실패 0 · 상세 ParkingFacility 누락 0 · BreadcrumbList 누락 0"
+    },
+    {
+      "id": "V6",
+      "name": "애드센스 자리(주석) 완비 · 활성 스크립트 0건",
+      "ok": true,
+      "detail": "게시자 ID 주석 누락 0 · 주석 밖 애드센스 스크립트 0"
+    },
+    {
+      "id": "V6b",
+      "name": "ads.txt · robots.txt 형식",
+      "ok": true,
+      "detail": "ads.txt='OK' · robots.txt=OK"
+    },
+    {
+      "id": "V7",
+      "name": "소개/이용약관/개인정보처리방침 필수 문구",
+      "ok": true,
+      "detail": "privacy 누락 [] · terms 누락 [] · about 누락 []"
+    },
+    {
+      "id": "V8",
+      "name": "민감정보 0건 (API 키 원문·64hex·serviceKey·개인 휴대폰·타 프로젝트 문자열)",
+      "ok": true,
+      "detail": "검사 파일 18,842개 · API키 0 · 64hex 0 · serviceKey 0 · 기타 0 [] · 키 env 있음"
+    },
+    {
+      "id": "V9",
+      "name": "sitemap.xml 유효 · 모든 index 대상 페이지 포함 · 파일 존재",
+      "ok": true,
+      "detail": "URL 18,826개 · 파일 없는 URL 0 · sitemap 누락 색인대상 페이지 0 · noindex 페이지 ['404.html']"
+    },
+    {
+      "id": "V10",
+      "name": "검색 색인(search-index.json) 유효 · 항목 수 = 주차장 수 · 모든 slug 존재",
+      "ok": true,
+      "detail": "항목 18,573 / 주차장 18,573 · 없는 slug 0 · 2.22 MB"
+    },
+    {
+      "id": "V11",
+      "name": "정적 자산(CSS/JS) 존재 · 반응형 미디어쿼리 · JS 괄호 균형",
+      "ok": true,
+      "detail": "style.css 9,242B · app.js 6,150B · 미디어쿼리 OK · JS 괄호 균형 OK · JS 핵심 기능 OK"
+    },
+    {
+      "id": "V12",
+      "name": "제목 품질(중복 title 점검 · 길이)",
+      "ok": true,
+      "detail": "제목 18,827개 · 평균 43.9자 · 최대 76자 · 중복 제목 0건"
+    },
+    {
+      "id": "V13",
+      "name": "용량 요약(참고)",
+      "ok": true,
+      "detail": "전체 228.6 MB · HTML 평균 12.2 KB · 디렉터리별: parking 209.2MB, region 14.5MB, (root) 2.7MB, data 2.2MB, free 0.0MB, assets 0.0MB · 최대 파일: sitemap.xml 2.64MB, data/search-index.json 2.22MB, region/jeju/jeju-si/index.html 0.94MB, region/gyeonggi/ansan-si/index.html 0.49MB, region/chungbuk/cheongju-si/index.html 0.28MB"
+    }
+  ],
+  "errors": []
+}

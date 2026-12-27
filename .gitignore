@@ -1,0 +1,12 @@
+# 빌드 산출물(워크플로가 매번 새로 만듭니다)
+dist/
+tmp/
+__pycache__/
+*.pyc
+.venv/
+
+# 검증 스크린샷(로컬 산출물) · 환경/임시 로그
+verify/screenshots/
+.env
+*.log
+*.tmp
