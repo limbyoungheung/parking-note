@@ -1,7 +1,8 @@
 # 🅿️ 파킹노트 (Parking Note) — 공공데이터 생활정보 자동 비교 웹 MVP
 
 > 파이프라인 #14 · **공공데이터 생활정보 웹** · 2026-12-27 (KST)
-> 원천: 공공데이터포털 **전국주차장정보표준데이터(15012896)** · 초기·유지 비용 **0원** · **외부 업로드·결제·도메인 구매 없음** (로컬 산출물 + 워크플로 초안)
+> 원천: 공공데이터포털 **전국주차장정보표준데이터(15012896)** · 초기·유지 비용 **0원** · 유료 결제·도메인 구매 없음
+> 🌐 **라이브 사이트: https://limbyoungheung.github.io/parking-note/** — 공개 저장소 `limbyoungheung/parking-note`, GitHub Pages(Source: GitHub Actions) 첫 배포 완료(2026-12-27), 매일 04:00 KST 자동 수집·재빌드·배포
 
 ![홈 데스크톱](verify/screenshots/01_home_desktop_1280.png)
 
@@ -116,6 +117,7 @@ python3 -m http.server 8000 -d dist
 2. 체크아웃 → Python 3.12 → `fetch_data.py` (`secrets.DATA_GO_KR_API_KEY` env) → `build_site.py` (`vars.SITE_URL`) → `verify_site.py`(실패 시 배포 중단)
 3. `data/items.json` 변경 시 봇 커밋(`parking-note-bot`)으로 이력 보관
 4. `actions/upload-pages-artifact@v3` → `actions/deploy-pages@v4` (Source: GitHub Actions)
+5. 수집(1단계)이 실패하면 경고·진단 로그만 남기고 저장소에 커밋된 `data/items.json`으로 빌드·배포를 계속함(`continue-on-error`, 데이터 파일은 실패 시 덮어쓰지 않음)
 
 필요한 1회 설정(저장소): Secret `DATA_GO_KR_API_KEY`(= vault 값) · (선택) Variable `SITE_URL` · Pages Source=GitHub Actions · Actions 권한 Read and write.
 
