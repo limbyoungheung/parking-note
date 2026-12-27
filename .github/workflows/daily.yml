@@ -1,0 +1,94 @@
+# 파킹노트 — 매일 04:00 KST 공공데이터 수집 → 정적 사이트 재빌드 → GitHub Pages 자동 배포
+#
+# ▶ 설치 위치: 저장소의  .github/workflows/daily.yml  (이 파일을 그대로 복사)
+#   mkdir -p .github/workflows && cp github_actions_daily.yml .github/workflows/daily.yml
+#
+# ▶ 저장소 설정(1회)
+#   1) Settings → Secrets and variables → Actions → New repository secret
+#        Name: DATA_GO_KR_API_KEY      Value: 공공데이터포털 일반 인증키(64자리)  ← vault 의 DATA_GO_KR_API_KEY 값
+#   2) Settings → Secrets and variables → Actions → Variables → New repository variable (선택)
+#        Name: SITE_URL                 Value: https://limbyoungheung.github.io/parking-note/
+#        (비어 있으면 build_site.py 기본값 사용 — 저장소 이름이 parking-note 일 때 그대로 동작)
+#   3) Settings → Pages → Build and deployment → Source:  GitHub Actions
+#   4) Settings → Actions → General → Workflow permissions: Read and write permissions (데이터 커밋용)
+#
+# ▶ 동작
+#   · cron "0 19 * * *" = 19:00 UTC = 다음 날 04:00 KST (매일)
+#   · 수동 실행: Actions 탭 → "파킹노트 일일 갱신·배포" → Run workflow
+#   · API 키는 시크릿 → 환경변수로만 전달되며 저장소 파일·로그·산출물에 남지 않음 (verify_site.py V8 이 재검사)
+
+name: 파킹노트 일일 갱신·배포 (매일 04:00 KST)
+
+on:
+  schedule:
+    - cron: "0 19 * * *"   # 19:00 UTC = 04:00 KST (다음 날)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write          # data/items.json 갱신 커밋용
+  pages: write             # GitHub Pages 배포용
+  id-token: write          # deploy-pages OIDC
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 0) 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 0) Python 3.12 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 1) 공공데이터 수집·정규화 → data/items.json
+        env:
+          DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
+        run: python fetch_data.py
+
+      - name: 2) 정적 SEO 사이트 빌드 → dist/
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: |
+          if [ -n "$SITE_URL" ]; then
+            python build_site.py --site-url "$SITE_URL"
+          else
+            python build_site.py
+          fi
+
+      - name: 3) 산출물 검증 (파일 수·깨진 링크 0·민감정보 0·ads.txt 등)
+        run: python verify_site.py
+
+      - name: 4) 갱신된 데이터 커밋 (변경 있을 때만)
+        run: |
+          git config user.name "parking-note-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/items.json
+          if git diff --cached --quiet; then
+            echo "데이터 변경 없음 — 커밋 생략"
+          else
+            git commit -m "data: 전국주차장정보표준데이터 갱신 $(date -u +%F)"
+            git push
+          fi
+
+      - name: 5) GitHub Pages 아티팩트 업로드 (dist/)
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 6) GitHub Pages 배포
+        id: deployment
+        uses: actions/deploy-pages@v4
