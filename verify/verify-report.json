@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generated_at": "2026-12-27T23:06:47+09:00",
+  "generated_at": "2026-12-27T23:31:43+09:00",
   "dist": "/workspace/work/biz-automation/14-public-data-web/dist",
   "site_url": "https://limbyoungheung.github.io/parking-note/",
   "data": {
@@ -82,7 +82,7 @@
       "id": "V8",
       "name": "민감정보 0건 (API 키 원문·64hex·serviceKey·개인 휴대폰·타 프로젝트 문자열)",
       "ok": true,
-      "detail": "검사 파일 18,842개 · API키 0 · 64hex 0 · serviceKey 0 · 기타 0 [] · 키 env 있음"
+      "detail": "검사 파일 18,843개 · API키 0 · 64hex 0 · serviceKey 0 · 기타 0 [] · 키 env 있음"
     },
     {
       "id": "V9",

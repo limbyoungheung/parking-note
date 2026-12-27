@@ -302,6 +302,7 @@ class SiteBuilder:
     def __init__(self, data: dict, site_url: str, out_dir: pathlib.Path):
         self.meta = data["meta"]
         self.items = data["items"]
+        site_url = (site_url or "").strip() or DEFAULT_SITE_URL
         self.site_url = site_url if site_url.endswith("/") else site_url + "/"
         self.out = out_dir
         self.today = dt.datetime.now(KST).strftime("%Y-%m-%d")
@@ -1153,8 +1154,9 @@ def main():
     ap = argparse.ArgumentParser(description="파킹노트 정적 사이트 빌드")
     ap.add_argument("--data", default=str(ROOT / "data" / "items.json"))
     ap.add_argument("--out", default=str(ROOT / "dist"))
-    ap.add_argument("--site-url", default=os.environ.get("SITE_URL", DEFAULT_SITE_URL))
+    ap.add_argument("--site-url", default=(os.environ.get("SITE_URL") or "").strip() or DEFAULT_SITE_URL)
     args = ap.parse_args()
+    args.site_url = (args.site_url or "").strip() or DEFAULT_SITE_URL   # 빈 문자열(--site-url "" · SITE_URL="")는 기본 URL로
     data = load_data(pathlib.Path(args.data))
     sb = SiteBuilder(data, args.site_url, pathlib.Path(args.out))
     sb.build()
