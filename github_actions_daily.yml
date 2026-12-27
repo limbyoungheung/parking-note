@@ -14,6 +14,7 @@
 #
 # ▶ 동작
 #   · cron "0 19 * * *" = 19:00 UTC = 다음 날 04:00 KST (매일)
+#   · API 수집(1단계)이 실패하면 경고만 남기고 커밋된 data/items.json 으로 빌드·배포를 계속함 (continue-on-error)
 #   · 수동 실행: Actions 탭 → "파킹노트 일일 갱신·배포" → Run workflow
 #   · API 키는 시크릿 → 환경변수로만 전달되며 저장소 파일·로그·산출물에 남지 않음 (verify_site.py V8 이 재검사)
 
@@ -48,9 +49,20 @@ jobs:
           python-version: "3.12"
 
       - name: 1) 공공데이터 수집·정규화 → data/items.json
+        id: fetch
+        continue-on-error: true
         env:
           DATA_GO_KR_API_KEY: ${{ secrets.DATA_GO_KR_API_KEY }}
         run: python fetch_data.py
+
+      - name: 1b) 수집 실패 진단 로그 (참고)
+        if: steps.fetch.outcome == 'failure'
+        run: |
+          echo "::warning::공공데이터 수집 실패 — 저장소에 커밋된 data/items.json 으로 빌드·배포를 계속합니다."
+          getent ahosts api.data.go.kr | head -5 || true
+          for opt in "" "-4"; do
+            curl $opt -sS -m 25 -o /dev/null -w "curl[$opt] http=%{http_code} ip=%{remote_ip} t=%{time_total}s\n" "https://api.data.go.kr/openapi/tn_pubr_prkplce_info_api" || true
+          done
 
       - name: 2) 정적 SEO 사이트 빌드 → dist/
         env:
